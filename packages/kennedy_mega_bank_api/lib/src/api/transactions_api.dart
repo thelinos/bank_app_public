@@ -7,8 +7,8 @@ import "dart:convert";
 
 import "package:dio/dio.dart";
 import "package:kennedy_mega_bank_api/src/deserialize.dart";
-import "package:kennedy_mega_bank_api/src/model/create_transaction_request.dart";
-import "package:kennedy_mega_bank_api/src/model/transaction_envelope.dart";
+import "package:kennedy_mega_bank_api/src/model/create_transaction_request/model/create_transaction_request.dart";
+import "package:kennedy_mega_bank_api/src/model/transaction_envelope/model/transaction_envelope.dart";
 
 class TransactionsApi {
   const TransactionsApi(this._dio);
@@ -16,7 +16,7 @@ class TransactionsApi {
   final Dio _dio;
 
   /// Create a debit or authorized credit transaction
-  /// A unique Idempotency-Key is required. Repeating the same key and request replays the original response; reusing the key for a different request returns 409. Credit transactions require an authorized ledger operator.
+  /// Atomic ledger operation: validates the account, parses the amount in the account currency&#39;s minor-unit precision, applies the balance change, records the transaction, and stores the response for idempotent replay — all in one DB transaction.  - &#x60;debit&#x60; requires the account to belong to the caller and have sufficient funds. - &#x60;credit&#x60; requires the caller&#39;s user ID to be listed in &#x60;LEDGER_CREDIT_USER_IDS&#x60;; authorized operators may credit any account. - &#x60;Idempotency-Key&#x60; header is required (8–128 chars, &#x60;[A-Za-z0-9._:-]&#x60;). Replaying the same key + identical request returns the stored 201 response; same key + different request returns 409.
   ///
   /// Parameters:
   /// * [idempotencyKey]

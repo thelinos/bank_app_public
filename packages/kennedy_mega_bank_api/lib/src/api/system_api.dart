@@ -8,7 +8,7 @@ import "dart:convert";
 
 import "package:dio/dio.dart";
 import "package:kennedy_mega_bank_api/src/deserialize.dart";
-import "package:kennedy_mega_bank_api/src/model/health_get200_response.dart";
+import "package:kennedy_mega_bank_api/src/model/health_get200/model/health_get200_response.dart";
 
 class SystemApi {
   const SystemApi(this._dio);
@@ -16,7 +16,7 @@ class SystemApi {
   final Dio _dio;
 
   /// Check API and database environment status
-  ///
+  /// Unauthenticated liveness probe. Reports which database engine the server is configured for.
   ///
   /// Parameters:
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation

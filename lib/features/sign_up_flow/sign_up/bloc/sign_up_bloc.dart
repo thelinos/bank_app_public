@@ -1,6 +1,6 @@
 import "dart:async";
 
-import "package:bank_app/features/authentication/models/user.dart";
+import "package:bank_app/features/authentication/models/user/user.model.dart";
 import "package:bank_app/features/authentication/repository/authentication_repository.dart";
 import "package:bank_app/features/sign_up_flow/sign_up/repository/sign_up_repository.dart";
 import "package:bank_app/shared/core/bank_logger/bank_logger.dart";
@@ -9,6 +9,7 @@ import "package:bank_app/shared/core/forms_inputs/password.dart";
 import "package:bloc/bloc.dart";
 import "package:bloc_concurrency/bloc_concurrency.dart";
 import "package:formz/formz.dart";
+import "package:fpdart/fpdart.dart" show Option;
 import "package:freezed_annotation/freezed_annotation.dart";
 
 part "sign_up_bloc.freezed.dart";
@@ -89,17 +90,11 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
     final email = state.email.value;
     final password = state.password.value;
 
-    final result = await _signUpRepository.signUp(
-      email: email,
-      password: password,
-    );
+    final eitherSignUp = await _signUpRepository
+        .signUpTask(email: email, password: password)
+        .run();
 
-    result.when(
-      (success) {
-        emit(
-          state.copyWith(status: FormzSubmissionStatus.success, user: success),
-        );
-      },
+    eitherSignUp.fold<void>(
       (error) {
         emit(
           state.copyWith(
@@ -107,6 +102,14 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
             errorMessage: error,
           ),
         );
+      },
+      (userOptions) {
+        final user = userOptions.toNullable();
+        if (user != null) {
+          _authenticationRepository.setCurrentUser(user);
+        }
+
+        emit(state.copyWith(status: .success, userOption: userOptions));
       },
     );
   }
@@ -118,10 +121,7 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
     await emit.forEach(
       _authenticationRepository.onUserChanges,
       onData: (data) {
-        if (data == null) {
-          return state;
-        }
-        return state.copyWith(user: data);
+        return state.copyWith(userOption: Option.fromNullable(data));
       },
     );
   }

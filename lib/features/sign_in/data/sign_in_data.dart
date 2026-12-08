@@ -4,16 +4,16 @@ import "package:fpdart/fpdart.dart";
 import "package:kennedy_mega_bank_api/kennedy_mega_bank_api.dart"
     show
         AuthenticationApi,
-        CreatedUser,
         EmailPasswordRequest,
-        KennedyMegaBankApi;
+        KennedyMegaBankApi,
+        LoggedInUserResponse;
 
 class SignInData({required final KennedyMegaBankApi _api}) {
   AuthenticationApi get _authApi {
     return _api.getAuthenticationApi();
   }
 
-  TaskEither<Object, Option<CreatedUser>> signUpUserTask(
+  TaskEither<Object, Option<LoggedInUserResponse>> signInUserTask(
     String email,
     String password,
   ) {

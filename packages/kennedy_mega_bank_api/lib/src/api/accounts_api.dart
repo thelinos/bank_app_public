@@ -7,8 +7,8 @@ import "dart:convert";
 
 import "package:dio/dio.dart";
 import "package:kennedy_mega_bank_api/src/deserialize.dart";
-import "package:kennedy_mega_bank_api/src/model/account_envelope.dart";
-import "package:kennedy_mega_bank_api/src/model/create_account_request.dart";
+import "package:kennedy_mega_bank_api/src/model/account_envelope/model/account_envelope.dart";
+import "package:kennedy_mega_bank_api/src/model/create_account_request/model/create_account_request.dart";
 
 class AccountsApi {
   const AccountsApi(this._dio);
@@ -16,7 +16,7 @@ class AccountsApi {
   final Dio _dio;
 
   /// Create a checking or savings account
-  ///
+  /// Creates an account with zero balance for the authenticated user. &#x60;currency&#x60; must be a supported ISO 4217 code (defaults to USD); amounts are tracked in that currency&#39;s minor units.
   ///
   /// Parameters:
   /// * [createAccountRequest]

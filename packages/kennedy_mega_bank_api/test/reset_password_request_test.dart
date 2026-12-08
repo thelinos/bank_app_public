@@ -7,6 +7,7 @@ void main() {
   // TODO add properties to the entity
 
   group(ResetPasswordRequest, () {
+    // Token from the reset email link
     // String token
     test('to test the property `token`', () async {
       // TODO

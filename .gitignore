@@ -1,8 +1,6 @@
 #Generated
 *.freezed.dart
 *.g.dart
-!packages/kennedy_mega_bank_api/lib/src/model/*.freezed.dart
-!packages/kennedy_mega_bank_api/lib/src/model/*.g.dart
 *.gr.dart
 *.mocks.dart
 

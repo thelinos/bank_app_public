@@ -1,4 +1,5 @@
 import "dart:async";
+
 import "package:bank_app/shared/core/bank_logger/bank_logger.dart";
 import "package:image_picker/image_picker.dart";
 import "package:multiple_result/multiple_result.dart";
@@ -19,7 +20,7 @@ class MockImageStorageService {
       _imageUrls[userID] = mockUrl;
       BankLogger.info("Mock image saved for user: $userID with URL: $mockUrl");
       return Result.success(mockUrl);
-    } catch (e, stackTrace) {
+    } on Object catch (e, stackTrace) {
       BankLogger.error(
         "Error saving mock image",
         error: e,

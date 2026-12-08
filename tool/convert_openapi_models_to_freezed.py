@@ -9,6 +9,14 @@ from pathlib import Path
 from textwrap import dedent
 
 
+MODEL_DIRECTORY_OVERRIDES = {
+    "created_user_response.dart": "create_user_response",
+    "deleted_user_response.dart": "delete_user_response",
+    "health_get200_response.dart": "health_get200",
+    "user_with_accounts_envelope_user.dart": "user_with_account_envelope_user",
+}
+
+
 def extract_annotation(source: str, annotation: str, start: int = 0) -> tuple[str, int]:
     match = re.search(rf"(?m)^[ \t]*@{annotation}\(", source[start:])
     if match is None:
@@ -187,6 +195,52 @@ def convert_model(path: Path) -> None:
     path.write_text(rebuilt, encoding="utf-8")
 
 
+def reorganize_models(package_path: Path) -> None:
+    model_dir = package_path / "lib" / "src" / "model"
+    path_mapping = {}
+
+    for model_path in sorted(model_dir.glob("*.dart")):
+        directory_name = MODEL_DIRECTORY_OVERRIDES.get(
+            model_path.name, model_path.stem
+        )
+        target_dir = model_dir / directory_name / "model"
+        target_dir.mkdir(parents=True, exist_ok=True)
+        target_path = target_dir / model_path.name
+        model_path.rename(target_path)
+        path_mapping[model_path.name] = (
+            f"lib/src/model/{directory_name}/model/{model_path.name}"
+        )
+
+    if not path_mapping:
+        return
+
+    dart_path_mapping = {
+        f"src/model/{file_name}": new_path.removeprefix("lib/")
+        for file_name, new_path in path_mapping.items()
+    }
+    for source_root in (package_path / "lib", package_path / "test"):
+        if not source_root.exists():
+            continue
+        for dart_path in source_root.rglob("*.dart"):
+            source = dart_path.read_text(encoding="utf-8")
+            updated = source
+            for old_path, new_path in dart_path_mapping.items():
+                updated = updated.replace(old_path, new_path)
+            if updated != source:
+                dart_path.write_text(updated, encoding="utf-8")
+
+    files_path = package_path / ".openapi-generator" / "FILES"
+    files = files_path.read_text(encoding="utf-8").splitlines()
+    file_path_mapping = {
+        f"lib/src/model/{file_name}": new_path
+        for file_name, new_path in path_mapping.items()
+    }
+    updated_files = [
+        file_path_mapping.get(path, path) for path in files
+    ]
+    files_path.write_text("\n".join(updated_files) + "\n", encoding="utf-8")
+
+
 def main() -> None:
     if len(sys.argv) != 2:
         raise SystemExit("Usage: convert_openapi_models_to_freezed.py <package-path>")
@@ -194,6 +248,8 @@ def main() -> None:
     model_dir = Path(sys.argv[1]) / "lib" / "src" / "model"
     for model_path in sorted(model_dir.glob("*.dart")):
         convert_model(model_path)
+
+    reorganize_models(Path(sys.argv[1]))
 
 
 if __name__ == "__main__":

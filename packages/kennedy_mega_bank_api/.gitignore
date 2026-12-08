@@ -1,5 +1,24 @@
 # See https://dart.dev/guides/libraries/private-files
 
+#Generated
+*.freezed.dart
+*.g.dart
+*.gr.dart
+*.mocks.dart
+
+# Miscellaneous
+*.class
+*.log
+.run/
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.buildlog/
+.history
+.svn/
+migrate_working_dir/
+
 # Files and directories created by pub
 .dart_tool/
 .buildlog
@@ -8,6 +27,17 @@
 .pub/
 build/
 **/packages/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+/build/
 
 # Files created by dart2js
 # (Most Dart developers will use pub build to compile Dart, use/modify these
@@ -39,3 +69,8 @@ pubspec.lock
 
 # Mac
 .DS_Store
+
+# Environment files
+.env
+.env.*
+!.env.example

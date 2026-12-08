@@ -7,7 +7,6 @@ abstract class SignInState with _$SignInState {
     @Default("") String email,
     @Default("") String password,
     String? errorMessage,
-    User? user,
+    UserModel? user,
   }) = _SignInState;
-  
 }

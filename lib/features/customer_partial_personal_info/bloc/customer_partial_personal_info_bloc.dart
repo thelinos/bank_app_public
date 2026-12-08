@@ -1,6 +1,6 @@
 import "dart:async";
 
-import "package:bank_app/features/authentication/models/user.dart";
+import "package:bank_app/features/authentication/models/user/user.model.dart";
 import "package:bank_app/features/authentication/repository/authentication_repository.dart";
 import "package:bank_app/features/customer_partial_personal_info/repository/customer_partial_personal_info_repository.dart";
 import "package:bank_app/shared/common/model/customer/customer_model.dart";
@@ -124,7 +124,7 @@ class CustomerPartialPersonalInfoBloc
     emit(state.copyWith(status: FormzSubmissionStatus.inProgress));
 
     final result = await _partialPersonalInfoRepository.setCustomerPartialInfo(
-      state.user!.uid,
+      state.user!.id,
       CustomerModel(
         customerStaticData: CustomerStaticDataModel(
           customerName: "${state.firstName!} ${state.lastName!}",

@@ -53,18 +53,37 @@ if tuple(map(int, match.group(1).split("."))) < (3, 8, 0):
     contents = contents[: match.start(1)] + "3.8.0" + contents[match.end(1) :]
 
 contents = re.sub(r"(?m)^  copy_with_extension(?:_gen)?:.*\n", "", contents)
-contents = contents.replace(
-    "dependencies:\n",
-    "dependencies:\n  freezed_annotation: ^3.1.0\n",
-    1,
+
+
+def ensure_dependencies(contents, section, dependencies):
+    missing = [
+        dependency
+        for dependency in dependencies
+        if not re.search(
+            rf"(?m)^  {re.escape(dependency.split(':', 1)[0].strip())}:",
+            contents,
+        )
+    ]
+    if not missing:
+        return contents
+    block = "".join(f"  {dependency}\n" for dependency in missing)
+    return contents.replace(f"{section}:\n", f"{section}:\n{block}", 1)
+
+
+contents = ensure_dependencies(
+    contents,
+    "dependencies",
+    ["freezed_annotation: ^3.1.0"],
 )
-contents = contents.replace(
-    "dev_dependencies:\n",
-    "dev_dependencies:\n"
-    "  build_runner: ^2.15.0\n"
-    "  freezed: ^3.2.0\n"
-    "  very_good_analysis: ^11.0.0\n",
-    1,
+contents = ensure_dependencies(
+    contents,
+    "dev_dependencies",
+    [
+        "build_runner: ^2.15.0",
+        "freezed: ^3.2.0",
+        "json_serializable: ^6.14.0",
+        "very_good_analysis: ^11.0.0",
+    ],
 )
 contents = re.sub(r"(?m)^  build_runner:.*$", "  build_runner: ^2.15.0", contents)
 contents = re.sub(
@@ -109,6 +128,12 @@ analyzer:
     - android/**
     - ios/**
     - test/*.dart
+  errors:
+    comment_references: ignore
+
+linter:
+  rules:
+    document_ignores: false
 EOF
 
 cd "$client_path"
@@ -116,6 +141,8 @@ dart pub get
 dart run build_runner build --delete-conflicting-outputs
 dart format lib
 dart fix --apply
+
+cp "$repo_root/tool/api_client_test_templates/"*.dart "$client_path/test/"
 
 cat > "$client_path/README.md" <<'EOF'
 # Kennedy Mega Bank API client

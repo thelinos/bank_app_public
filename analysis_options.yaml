@@ -9,8 +9,7 @@ analyzer:
     - build/**
     - android/**
     - ios/**
-  enable-experiment:
-    - dot-shorthands
+    - tool/api_client_test_templates/**
 
   language:
     strict-casts: true

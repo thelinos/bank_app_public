@@ -1,6 +1,5 @@
-import "package:bank_app/features/authentication/models/status_user/status_user.model.dart"
-    show StatusUser;
-import "package:freezed_annotation/freezed_annotation.dart" show freezed;
+import "package:bank_app/features/authentication/models/status_user/status_user.model.dart";
+import "package:freezed_annotation/freezed_annotation.dart";
 
 part "user.model.freezed.dart";
 

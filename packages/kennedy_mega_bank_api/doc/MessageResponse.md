@@ -9,7 +9,7 @@ import 'package:kennedy_mega_bank_api/api.dart';
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **message** | **String** |  | 
-**status** | **int** |  | 
+**status** | [**StatusCode**](StatusCode.md) |  | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

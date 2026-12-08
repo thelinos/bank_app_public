@@ -1,4 +1,5 @@
 import "dart:async";
+
 import "package:bank_app/shared/common/model/customer/customer_model.dart";
 import "package:bank_app/shared/core/bank_logger/bank_logger.dart";
 import "package:multiple_result/multiple_result.dart";
@@ -23,7 +24,7 @@ class LocalStorageService {
       _customerStreamController.add(customer);
       BankLogger.info("Customer data saved for user: $userId");
       return const Result.success(null);
-    } catch (e, stackTrace) {
+    } on Object catch (e, stackTrace) {
       BankLogger.error(
         "Error saving customer data",
         error: e,
@@ -39,7 +40,7 @@ class LocalStorageService {
     try {
       final customer = _customerData[userId];
       return Result.success(customer);
-    } catch (e, stackTrace) {
+    } on Object catch (e, stackTrace) {
       BankLogger.error(
         "Error getting customer data",
         error: e,
@@ -72,7 +73,7 @@ class LocalStorageService {
       } else {
         return const Result.error("Customer not found");
       }
-    } catch (e, stackTrace) {
+    } on Object catch (e, stackTrace) {
       BankLogger.error(
         "Error updating customer image",
         error: e,
@@ -90,7 +91,7 @@ class LocalStorageService {
       _customerStreamController.add(null);
       BankLogger.info("Customer data deleted for user: $userId");
       return const Result.success(null);
-    } catch (e, stackTrace) {
+    } on Object catch (e, stackTrace) {
       BankLogger.error(
         "Error deleting customer data",
         error: e,

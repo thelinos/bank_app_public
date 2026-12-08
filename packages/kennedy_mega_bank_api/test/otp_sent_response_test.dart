@@ -12,11 +12,12 @@ void main() {
       // TODO
     });
 
-    // int status
+    // StatusCode status
     test('to test the property `status`', () async {
       // TODO
     });
 
+    // OTP lifetime in seconds
     // int expiresIn
     test('to test the property `expiresIn`', () async {
       // TODO

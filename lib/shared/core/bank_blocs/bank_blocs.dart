@@ -17,6 +17,8 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:get_it/get_it.dart" show GetIt;
 import "package:image_cropper/image_cropper.dart";
 import "package:image_picker/image_picker.dart";
+import "package:kennedy_mega_bank_api/kennedy_mega_bank_api.dart"
+    show KennedyMegaBankApi;
 import "package:material_ui/material_ui.dart";
 
 class BankBlocs extends StatelessWidget {
@@ -27,16 +29,16 @@ class BankBlocs extends StatelessWidget {
     return MultiRepositoryProvider(
       providers: [
         RepositoryProvider<AuthenticationRepository>(
-          create: (context) => AuthenticationRepository(),
+          create: (context) =>
+              AuthenticationRepository(api: GetIt.I.get<KennedyMegaBankApi>()),
         ),
         RepositoryProvider<SignInRepository>(
           create: (context) =>
               SignInRepository(signInData: GetIt.I.get<SignInData>()),
         ),
         RepositoryProvider<SignUpRepository>(
-          create: (context) => SignUpRepository(
-            authenticationRepository: context.read<AuthenticationRepository>(),
-          ),
+          create: (context) =>
+              SignUpRepository(api: GetIt.I.get<KennedyMegaBankApi>()),
         ),
         RepositoryProvider<CustomerFullPersonalInfoRepository>(
           create: (context) => CustomerFullPersonalInfoRepository(),

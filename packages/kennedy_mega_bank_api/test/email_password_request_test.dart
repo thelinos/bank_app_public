@@ -12,6 +12,7 @@ void main() {
       // TODO
     });
 
+    // 8+ chars, upper, lower, number, special char
     // String password
     test('to test the property `password`', () async {
       // TODO

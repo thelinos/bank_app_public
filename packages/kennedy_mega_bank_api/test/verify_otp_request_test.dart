@@ -7,12 +7,12 @@ void main() {
   // TODO add properties to the entity
 
   group(VerifyOtpRequest, () {
-    // Phone number in E.164 format
     // String phoneNumber
     test('to test the property `phoneNumber`', () async {
       // TODO
     });
 
+    // 6-digit code sent by SMS
     // String otp
     test('to test the property `otp`', () async {
       // TODO

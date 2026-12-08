@@ -10,4 +10,8 @@ analyzer:
     - ios/**
     - test/*.dart
   errors:
-    included_file_warning: ignore
+    comment_references: ignore
+
+linter:
+  rules:
+    document_ignores: false

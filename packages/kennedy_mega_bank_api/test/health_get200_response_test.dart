@@ -1,32 +1,24 @@
-import 'package:test/test.dart';
 import 'package:kennedy_mega_bank_api/kennedy_mega_bank_api.dart';
+import 'package:test/test.dart';
 
-// tests for HealthGet200Response
 void main() {
-  HealthGet200Response? instance = /* HealthGet200Response(...) */ null;
-
-  final api = KennedyMegaBankApi(basePathOverride: r'http://localhost:3000/');
+  final instance = HealthGet200Response.fromJson({
+    'status': 'ok',
+    'environment': 'development',
+    'database': 'SQLite',
+  });
 
   group(HealthGet200Response, () {
-    // String status
-    test('to test the property `status`', () async {
-      final healthGetResponse = await api.getSystemApi().healthGet();
-      instance = healthGetResponse.data;
-      expect(instance?.status, "ok");
+    test('parses the status property', () {
+      expect(instance.status, 'ok');
     });
 
-    // String environment
-    test('to test the property `environment`', () async {
-      final healthGetResponse = await api.getSystemApi().healthGet();
-      instance = healthGetResponse.data;
-      expect(instance?.environment, "development");
+    test('parses the environment property', () {
+      expect(instance.environment, 'development');
     });
 
-    // String database
-    test('to test the property `database`', () async {
-      final healthGetResponse = await api.getSystemApi().healthGet();
-      instance = healthGetResponse.data;
-      expect(instance?.database, HealthGet200ResponseDatabaseEnum.sQLite);
+    test('parses the database property', () {
+      expect(instance.database, HealthGet200ResponseDatabaseEnum.sQLite);
     });
   });
 }

@@ -12,12 +12,12 @@ void main() {
       // TODO
     });
 
-    // int status
+    // StatusCode status
     test('to test the property `status`', () async {
       // TODO
     });
 
-    // AccountEnvelopeAccount account
+    // AccountSummary account
     test('to test the property `account`', () async {
       // TODO
     });

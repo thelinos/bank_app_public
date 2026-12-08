@@ -7,7 +7,7 @@ void main() {
   // TODO add properties to the entity
 
   group(SendOtpRequest, () {
-    // Phone number in E.164 format, e.g. +1234567890
+    // E.164 format
     // String phoneNumber
     test('to test the property `phoneNumber`', () async {
       // TODO

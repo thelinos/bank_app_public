@@ -11,12 +11,13 @@ mixin ImageMixin {
       imageQuality: 100,
     );
 
-    return image != null
-        ? imageCropper.cropImage(
-            sourcePath: image.path,
-            compressQuality: 100,
-          )
-        : null;
+    if (image == null) {
+      return null;
+    }
+    return await imageCropper.cropImage(
+      sourcePath: image.path,
+      compressQuality: 100,
+    );
   }
 
   Future<CroppedFile?> get selectAndCropPicture async {
@@ -25,11 +26,12 @@ mixin ImageMixin {
       imageQuality: 100,
     );
 
-    return image != null
-        ? imageCropper.cropImage(
-            sourcePath: image.path,
-            compressQuality: 100,
-          )
-        : null;
+    if (image == null) {
+      return null;
+    }
+    return await imageCropper.cropImage(
+      sourcePath: image.path,
+      compressQuality: 100,
+    );
   }
 }

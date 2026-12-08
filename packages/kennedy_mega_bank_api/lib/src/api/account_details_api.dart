@@ -7,18 +7,18 @@ import "dart:convert";
 
 import "package:dio/dio.dart";
 import "package:kennedy_mega_bank_api/src/deserialize.dart";
-import "package:kennedy_mega_bank_api/src/model/name_request.dart";
-import "package:kennedy_mega_bank_api/src/model/name_update_request.dart";
-import "package:kennedy_mega_bank_api/src/model/profile_picture_request.dart";
-import "package:kennedy_mega_bank_api/src/model/user_envelope.dart";
+import "package:kennedy_mega_bank_api/src/model/name_request/model/name_request.dart";
+import "package:kennedy_mega_bank_api/src/model/name_update_request/model/name_update_request.dart";
+import "package:kennedy_mega_bank_api/src/model/profile_picture_request/model/profile_picture_request.dart";
+import "package:kennedy_mega_bank_api/src/model/user_envelope/model/user_envelope.dart";
 
 class AccountDetailsApi {
   const AccountDetailsApi(this._dio);
 
   final Dio _dio;
 
-  /// Add a name to the current user profile
-  ///
+  /// Set the user&#39;s name (first submission only)
+  /// Stores first/middle/surname on the &#x60;UserCredential&#x60; record. Fails with 400 if a name was already provided — use &#x60;/update-name&#x60; afterwards.
   ///
   /// Parameters:
   /// * [nameRequest]
@@ -86,7 +86,10 @@ class AccountDetailsApi {
       final rawData = response.data;
       responseData = rawData == null
           ? null
-          : deserialize<UserEnvelope, UserEnvelope>(rawData, "UserEnvelope");
+          : deserialize<UserEnvelope, UserEnvelope>(
+              rawData,
+              "UserEnvelope",
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: response.requestOptions,
@@ -108,8 +111,8 @@ class AccountDetailsApi {
     );
   }
 
-  /// Add a profile picture to the current user profile
-  ///
+  /// Set the user&#39;s profile picture (first submission only)
+  /// Stores an image URL/base64 string on &#x60;UserCredential&#x60;. Fails if a picture was already provided — use &#x60;/update-profile-picture&#x60; afterwards.
   ///
   /// Parameters:
   /// * [profilePictureRequest]
@@ -177,7 +180,10 @@ class AccountDetailsApi {
       final rawData = response.data;
       responseData = rawData == null
           ? null
-          : deserialize<UserEnvelope, UserEnvelope>(rawData, "UserEnvelope");
+          : deserialize<UserEnvelope, UserEnvelope>(
+              rawData,
+              "UserEnvelope",
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: response.requestOptions,
@@ -200,7 +206,7 @@ class AccountDetailsApi {
   }
 
   /// Update one or more name fields
-  ///
+  /// Partial update — only provided fields are changed. At least one of firstName/middleName/surname must be present; each must be ≥2 chars.
   ///
   /// Parameters:
   /// * [nameUpdateRequest]
@@ -268,7 +274,10 @@ class AccountDetailsApi {
       final rawData = response.data;
       responseData = rawData == null
           ? null
-          : deserialize<UserEnvelope, UserEnvelope>(rawData, "UserEnvelope");
+          : deserialize<UserEnvelope, UserEnvelope>(
+              rawData,
+              "UserEnvelope",
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: response.requestOptions,
@@ -290,7 +299,7 @@ class AccountDetailsApi {
     );
   }
 
-  /// Update the current user profile picture
+  /// Update the user&#39;s profile picture
   ///
   ///
   /// Parameters:
@@ -359,7 +368,10 @@ class AccountDetailsApi {
       final rawData = response.data;
       responseData = rawData == null
           ? null
-          : deserialize<UserEnvelope, UserEnvelope>(rawData, "UserEnvelope");
+          : deserialize<UserEnvelope, UserEnvelope>(
+              rawData,
+              "UserEnvelope",
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: response.requestOptions,

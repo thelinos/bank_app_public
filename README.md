@@ -79,25 +79,39 @@ Each feature folder follows the same shape: `bloc/` (freezed event/state + bloc)
 
 ## Generated code
 
-Generated files are generally not committed (`*.g.dart`, `*.freezed.dart`,
-`*.gr.dart`, `*.gen.dart` and `*.config.dart` are git-ignored), so run code
-generation after cloning before building the app. The standalone backend
-client's serialization files are an exception and are committed with that
-package. Builders in use include `freezed`, `json_serializable`,
+Generated files are not committed (`*.g.dart`, `*.freezed.dart`,
+`*.gr.dart`, `*.gen.dart` and `*.config.dart` are git-ignored), including the
+backend client's serialization files. After cloning, generate the app and the
+API client before building:
+
+```bash
+cd packages/kennedy_mega_bank_api
+dart pub get
+dart run build_runner build
+cd ../..
+dart run build_runner build
+```
+
+Builders in use include `freezed`, `json_serializable`,
 `auto_route_generator`, `injectable_generator`, `hive_ce_generator` and
 `flutter_gen_runner` (see `build.yaml`).
 
 ## Generated backend API client
 
-The backend's OpenAPI document is checked in at
-[`openapi/kennedy-mega-bank.openapi.json`](openapi/kennedy-mega-bank.openapi.json).
-The standalone Dio client generated from it is in
+The backend's OpenAPI document is published at
+`http://localhost:3000/api-docs.json` while the local backend is running. The
+generator fetches that live document and refreshes the checked-in snapshot at
+[`openapi/kennedy-mega-bank.openapi.json`](openapi/kennedy-mega-bank.openapi.json)
+automatically; do not download or paste the JSON manually. The standalone Dio
+client generated from the snapshot is in
 [`packages/kennedy_mega_bank_api/`](packages/kennedy_mega_bank_api/). It is
 declared as an app dependency and is used by the sign-in data layer to call the
-generated authentication login endpoint. Current-user SSE and logout helpers
-exist in the app but are not yet wired into its authentication repository or
-BLoCs; the remaining generated endpoints are not connected to app repositories,
-BLoCs, or UI.
+generated authentication login endpoint. The app does not implement a
+current-user stream because the backend has no `/authentication/me/stream`
+route. The documented `/authentication/me` endpoint is available in the
+generated client but is not yet wired into the app's authentication repository
+or BLoCs; the remaining generated endpoints are not connected to app
+repositories, BLoCs, or UI.
 
 With the backend running, regenerate the OpenAPI snapshot and client with:
 
@@ -105,8 +119,10 @@ With the backend running, regenerate the OpenAPI snapshot and client with:
 bash tool/generate_api_client.sh
 ```
 
-Set `OPENAPI_SPEC_URL` to use a different backend spec URL. Generation uses
-OpenAPI Generator CLI 2.42.0 and generator 7.27.0 (pinned in
+Set `OPENAPI_SPEC_URL` to use a different backend spec URL. Generation fetches
+the current spec on each run, normalizes it for Dart code generation, then
+regenerates the client. Generation uses OpenAPI Generator CLI 2.42.0 and
+generator 7.27.0 (pinned in
 `openapitools.json`). The script normalizes the scalar `oneOf` fields
 `ErrorResponse.status` and `CreateTransactionRequest.amount` to permissive JSON
 values for code generation because the Dart generator emits invalid models for
@@ -123,6 +139,10 @@ dart analyze
 dart test
 ```
 
+API endpoint tests use local HTTP fixtures, so they do not require a running
+backend. Their source templates are kept in `tool/api_client_test_templates/`
+and restored by the generation script.
+
 The generation script also runs `dart fix --apply` to remove unused imports
 emitted by the generator and converts the generated models to Freezed models
 with `json_serializable`. The API package uses the same analysis options as the
@@ -136,15 +156,6 @@ client alone does not provide a persistent cookie session; configure and test
 Dio cookie handling when connecting authenticated calls. Override the generated
 default base URL at runtime as needed: the spec uses a relative server URL, and
 `localhost` on a mobile device does not point to the development computer.
-
-The `AuthenticationData` helper implements a Server-Sent Events subscription to
-`GET /authentication/me/stream`, but it is not wired into the app's auth flow
-yet. The backend must authenticate this route with the same access-token cookie
-as `/authentication/me`, send an initial current-user snapshot, then send
-another `data:` event containing the existing `UserEnvelope` JSON whenever the
-user profile changes. A `data: null` event clears the current user. The endpoint
-must use `Content-Type: text/event-stream` and keep the connection open; this
-repository does not contain the backend implementation of that route.
 
 ## Getting started
 
@@ -181,8 +192,8 @@ flutter test
    repositories and BLoCs.
 2. **Customer data is in-memory.** The current local storage service does not
    persist data across app restarts.
-3. **Test coverage is limited.** Four test files currently cover the app shell,
-   authentication data, SSE parsing and stream utilities. Feature-level
+3. **Test coverage is limited.** Three test files currently cover the app shell
+   and stream utilities. Feature-level
    coverage for the dashboard, transactions and settings remains to be added.
 
 ## What's Next

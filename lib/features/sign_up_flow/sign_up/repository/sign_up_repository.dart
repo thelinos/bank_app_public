@@ -1,47 +1,51 @@
-import "dart:async";
+import "package:bank_app/features/authentication/models/status_user/status_user.model.dart"
+    show StatusUser;
+import "package:bank_app/features/authentication/models/user/user.model.dart"
+    show UserModel;
+import "package:fpdart/fpdart.dart" show Option, TaskEither;
+import "package:kennedy_mega_bank_api/kennedy_mega_bank_api.dart"
+    show AuthenticationApi, EmailPasswordRequest, KennedyMegaBankApi;
 
-import "package:bank_app/features/authentication/models/user.dart";
-import "package:bank_app/features/authentication/repository/authentication_repository.dart";
-import "package:bank_app/shared/core/bank_logger/bank_logger.dart";
-import "package:multiple_result/multiple_result.dart";
+class SignUpRepository({required final KennedyMegaBankApi _api}) {
+  AuthenticationApi get _authenticationEndpoint {
+    return _api.getAuthenticationApi();
+  }
 
-class SignUpRepository {
-  new({required this._authenticationRepository});
-
-  final AuthenticationRepository _authenticationRepository;
-
-  FutureOr<Result<User?, String>> signUp({
+  TaskEither<String, Option<UserModel>> signUpTask({
     required String email,
     required String password,
-  }) async {
-    try {
-      // Mock sign-up - create a user with the email as UID
-      // In a real app, you would validate credentials and create the user here
-      if (email.isEmpty || password.isEmpty) {
-        return const Result.error("Email and password are required");
-      }
+  }) {
+    return TaskEither.tryCatch(
+      () async {
+        final emailPasswordRequest = EmailPasswordRequest(
+          email: email,
+          password: password,
+        );
 
-      if (password.length < 6) {
-        return const Result.error("Password should be at least 6 characters");
-      }
+        final createUserResponse = await _authenticationEndpoint
+            .authenticationCreateUserPost(
+              emailPasswordRequest: emailPasswordRequest,
+            );
 
-      // Mock user creation
-      final user = User(
-        uid: email.hashCode.toString(),
-        email: email,
-        displayName: email.split("@")[0],
-      );
+        final userOption = Option.fromNullable(createUserResponse.data).map(
+          (createdUser) => UserModel(
+            email: createdUser.email ?? "",
+            emailVerified: createdUser.emailVerified,
+            id: createdUser.id,
+            createdAt: createdUser.createdAt,
+            updatedAt: createdUser.updatedAt,
+            status: StatusUser(
+              message: createdUser.message,
+              status: createdUser.status,
+            ),
+          ),
+        );
 
-      _authenticationRepository.setCurrentUser(user);
-      BankLogger.info("User signed up: ${user.uid}");
-      return Result.success(user);
-    } catch (error, stackTrace) {
-      BankLogger.error(
-        "Error in sign up",
-        error: error,
-        stackTrace: stackTrace,
-      );
-      return Result.error(error.toString());
-    }
+        return userOption;
+      },
+      (error, stackTrace) {
+        return error.toString();
+      },
+    );
   }
 }

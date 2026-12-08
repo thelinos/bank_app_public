@@ -1,7 +1,17 @@
 targets:
   $default:
     builders:
+      freezed:
+        enabled: true
+        generate_for:
+          include:
+            - lib/src/model/**/*.dart
+
       json_serializable:
+        enabled: true
+        generate_for:
+          include:
+            - lib/src/model/**/*.dart
         options:
           # Options configure how source code is generated for every
           # `@JsonSerializable`-annotated class in the package.

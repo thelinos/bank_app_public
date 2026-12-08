@@ -9,6 +9,7 @@ import "package:kennedy_mega_bank_api/src/auth/auth.dart";
 
 class BasicAuthInfo {
   const BasicAuthInfo(this.username, this.password);
+
   final String username;
   final String password;
 }

@@ -1,6 +1,6 @@
 import "dart:async";
 
-import "package:bank_app/features/authentication/models/user.dart";
+import "package:bank_app/features/authentication/models/user/user.model.dart";
 import "package:bank_app/features/authentication/repository/authentication_repository.dart";
 import "package:bank_app/features/customer_full_personal_info/repository/customer_full_personal_info_repository.dart";
 import "package:bank_app/features/images/repository/image_repository.dart";
@@ -120,7 +120,7 @@ class CustomerFullPersonalInfoBloc
     emit(state.copyWith(status: FormzSubmissionStatus.inProgress));
 
     final result = await _fullPersonalInfoRepository.saveUserImage(
-      userID: state.user!.uid,
+      userID: state.user!.id,
       image: XFile(state.customerPic!.path),
     );
 
@@ -138,10 +138,8 @@ class CustomerFullPersonalInfoBloc
     _SetImageUrl event,
     Emitter<CustomerFullPersonalInfoState> emit,
   ) async {
-    final imageUrl = event.imageUrl;
-
     final result = await _fullPersonalInfoRepository.updateCustomerImage(
-      userID: state.user!.uid,
+      userID: state.user!.id,
       // customer: CustomerModel(
       //   customerStaticData: CustomerStaticDataModel(imageUrl: imageUrl),
       //   customerTransactionData: IListConst([]),

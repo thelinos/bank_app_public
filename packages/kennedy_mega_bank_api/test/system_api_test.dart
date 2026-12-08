@@ -1,22 +1,58 @@
-import 'package:test/test.dart';
-import 'package:kennedy_mega_bank_api/kennedy_mega_bank_api.dart';
+import "dart:convert";
+import "dart:io";
 
-/// tests for SystemApi
+import "package:kennedy_mega_bank_api/kennedy_mega_bank_api.dart";
+import "package:test/test.dart";
+
 void main() {
-  final instance = KennedyMegaBankApi(
-    basePathOverride: r'http://localhost:3000/',
-  ).getSystemApi();
+  late HttpServer server;
+  late KennedyMegaBankApi api;
+  late String requestMethod;
+  late String requestPath;
+
+  setUp(() async {
+    server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    server.listen((request) async {
+      requestMethod = request.method;
+      requestPath = request.uri.path;
+      request.response
+        ..statusCode = HttpStatus.ok
+        ..headers.contentType = ContentType.json
+        ..write(
+          jsonEncode({
+            "status": "ok",
+            "environment": "development",
+            "database": "SQLite",
+          }),
+        );
+      await request.response.close();
+    });
+
+    api = KennedyMegaBankApi(
+      basePathOverride: "http://${server.address.address}:${server.port}",
+    );
+  });
+
+  tearDown(() async {
+    api.dio.close(force: true);
+    await server.close(force: true);
+  });
 
   group(SystemApi, () {
-    // Check API and database environment status
-    //
-    //Future<HealthGet200Response> healthGet() async
-    test('test healthGet', () async {
-     expectAsync0<Future<HealthGet200Response?>>(() async {
-        final healthResponse = await instance.healthGet();
+    test(
+      "healthGet requests the health endpoint and parses its response",
+      () async {
+        final response = await api.getSystemApi().healthGet();
 
-        return healthResponse.data;
-      }).call();
-    });
+        expect(requestMethod, "GET");
+        expect(requestPath, "/health");
+        expect(response.data?.status, "ok");
+        expect(response.data?.environment, "development");
+        expect(
+          response.data?.database,
+          HealthGet200ResponseDatabaseEnum.sQLite,
+        );
+      },
+    );
   });
 }

@@ -1,6 +1,6 @@
 import "dart:async";
 
-import "package:bank_app/features/authentication/models/user.dart";
+import "package:bank_app/features/authentication/models/user/user.model.dart";
 import "package:bank_app/features/authentication/repository/authentication_repository.dart";
 import "package:bank_app/shared/core/bank_logger/bank_logger.dart";
 import "package:bloc/bloc.dart";
@@ -14,9 +14,7 @@ part "authentication_state.dart";
 
 class AuthenticationBloc
     extends Bloc<AuthenticationEvent, AuthenticationState> {
-  new({
-    required this._authenticationRepository,
-  }) : super(const Unknown()) {
+  new({required this._authenticationRepository}) : super(const Unknown()) {
     on<_AuthSubscriptionRequested>(
       _onAuthSubscriptionRequested,
       transformer: droppable(),

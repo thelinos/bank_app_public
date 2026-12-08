@@ -9,7 +9,7 @@ import 'package:kennedy_mega_bank_api/api.dart';
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **email** | **String** |  | 
-**password** | **String** |  | 
+**password** | **String** | 8+ chars, upper, lower, number, special char | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

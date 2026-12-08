@@ -1,6 +1,6 @@
 import "dart:async";
 
-import "package:bank_app/features/authentication/models/user.dart";
+import "package:bank_app/features/authentication/models/user/user.model.dart";
 import "package:bank_app/features/authentication/repository/authentication_repository.dart";
 import "package:bank_app/features/sign_in/repository/sign_in_repository.dart";
 import "package:bank_app/shared/core/bank_logger/bank_logger.dart";
@@ -53,16 +53,19 @@ class SignInBloc extends Bloc<SignInEvent, SignInState> {
   ) async {
     emit(state.copyWith(status: FormzSubmissionStatus.inProgress));
 
-    final result = await _signInRepository.signUpResult(
+    final result = await _signInRepository.signInResult(
       email: state.email,
       password: state.password,
     );
 
     result.when(
-      (success) {
-        emit(
-          state.copyWith(status: FormzSubmissionStatus.success),
-        );
+      (userOption) {
+        final user = userOption.toNullable();
+        if (user != null) {
+          _authenticationRepository.setCurrentUser(user);
+        }
+
+        emit(state.copyWith(status: FormzSubmissionStatus.success, user: user));
       },
       (error) {
         emit(

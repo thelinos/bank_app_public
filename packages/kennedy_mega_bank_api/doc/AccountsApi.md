@@ -17,6 +17,8 @@ Method | HTTP request | Description
 
 Create a checking or savings account
 
+Creates an account with zero balance for the authenticated user. `currency` must be a supported ISO 4217 code (defaults to USD); amounts are tracked in that currency's minor units.
+
 ### Example
 ```dart
 import 'package:kennedy_mega_bank_api/api.dart';
@@ -26,7 +28,7 @@ import 'package:kennedy_mega_bank_api/api.dart';
 //defaultApiClient.getAuthentication<ApiKeyAuth>('accessTokenCookie').apiKeyPrefix = 'Bearer';
 
 final api = KennedyMegaBankApi().getAccountsApi();
-final CreateAccountRequest createAccountRequest = ; // CreateAccountRequest | 
+final CreateAccountRequest createAccountRequest = {"accountType":"checking","currency":"USD"}; // CreateAccountRequest | 
 
 try {
     final response = api.accountsPost(createAccountRequest);

@@ -12,6 +12,7 @@ void main() {
       // TODO
     });
 
+    // ISO 4217 code supported by Intl
     // String currency (default value: 'USD')
     test('to test the property `currency`', () async {
       // TODO

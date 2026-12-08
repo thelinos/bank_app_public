@@ -17,6 +17,8 @@ Method | HTTP request | Description
 
 Check API and database environment status
 
+Unauthenticated liveness probe. Reports which database engine the server is configured for.
+
 ### Example
 ```dart
 import 'package:kennedy_mega_bank_api/api.dart';

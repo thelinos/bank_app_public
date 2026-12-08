@@ -7,6 +7,7 @@ void main() {
   // TODO add properties to the entity
 
   group(ProfilePictureRequest, () {
+    // Image URL or data URI
     // String profilePicture
     test('to test the property `profilePicture`', () async {
       // TODO

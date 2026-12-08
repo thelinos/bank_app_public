@@ -3,7 +3,7 @@ part of "authentication_bloc.dart";
 @freezed
 sealed class AuthenticationState with _$AuthenticationState {
   const factory authenticated({
-    required User user,
+    required UserModel user,
     @Default(FormzSubmissionStatus.initial) FormzSubmissionStatus status,
     String? error,
   }) = Authenticated;
