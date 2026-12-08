@@ -55,7 +55,7 @@ dependencies:
 dev_dependencies:
   auto_route_generator: ^10.6.0
   # 2.16.2 requires analyzer >=14.3, which conflicts with lean_builder 1.2.2.
-  build_runner: 2.15.1
+  build_runner: 2.16.2
   flutter_gen_runner: ^5.15.0
   flutter_test:
     sdk: flutter
